@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign up{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4">
+
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <i class="bi bi-pen-fill"></i>
+                    </div>
+                    <h1 class="auth-title">Create your account</h1>
+                    <p class="auth-subtitle">Start generating AI blog posts in seconds</p>
+                </div>
+
+                <div class="auth-card">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        {% if form.errors %}
+                        <div class="auth-error">
+                            <i class="bi bi-exclamation-circle me-2"></i>
+                            Please fix the errors below.
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label">Username</label>
+                            <div class="input-group app-input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input type="text" class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                                       id="id_username" name="username" placeholder="Choose a username"
+                                       value="{{ form.username.value|default:'' }}" required autofocus>
+                            </div>
+                            {% if form.username.errors %}
+                            <div class="app-field-error">{{ form.username.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label">Email</label>
+                            <div class="input-group app-input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+                                       id="id_email" name="email" placeholder="you@example.com"
+                                       value="{{ form.email.value|default:'' }}" required>
+                            </div>
+                            {% if form.email.errors %}
+                            <div class="app-field-error">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_password1" class="form-label">Password</label>
+                            <div class="input-group app-input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control {% if form.password1.errors %}is-invalid{% endif %}"
+                                       id="id_password1" name="password1" placeholder="Min 8 characters" required>
+                                <button class="input-group-text app-toggle-pw" type="button" onclick="togglePassword('id_password1', this)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            {% if form.password1.errors %}
+                            <div class="app-field-error">{{ form.password1.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_password2" class="form-label">Confirm password</label>
+                            <div class="input-group app-input-group">
+                                <span class="input-group-text"><i class="bi bi-shield-check"></i></span>
+                                <input type="password" class="form-control {% if form.password2.errors %}is-invalid{% endif %}"
+                                       id="id_password2" name="password2" placeholder="Repeat your password" required>
+                            </div>
+                            {% if form.password2.errors %}
+                            <div class="app-field-error">{{ form.password2.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn app-btn-primary w-100 app-btn-lg">
+                            Create account <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </form>
+
+                    <div class="auth-divider"><span>or</span></div>
+
+                    <p class="auth-switch">
+                        Already have an account? <a href="{% url 'accounts:login' %}">Log in</a>
+                    </p>
+                </div>
+
+                <p class="auth-terms">
+                    By signing up, you agree to our
+                    <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') { input.type = 'text'; icon.classList.replace('bi-eye','bi-eye-slash'); }
+    else { input.type = 'password'; icon.classList.replace('bi-eye-slash','bi-eye'); }
+}
+</script>
+{% endblock %}

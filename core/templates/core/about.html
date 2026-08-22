@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="section-title">About {{ SITE_NAME }}</h1>
+                <p class="lead mt-3">
+                    {{ SITE_NAME }} is a self-hosted blogging platform that pairs a
+                    traditional Django CMS with modern large language models.
+                </p>
+                <p>
+                    We believe AI is best used as a writing partner, not a replacement.
+                    The platform generates first drafts, suggests structure, and helps
+                    you beat writer's block — but the final voice is always yours.
+                </p>
+
+                <h4 class="mt-5">Tech stack</h4>
+                <p>
+                    Python and Django 5 on the backend, Bootstrap 5 on the frontend,
+                    and the OpenRouter API for access to dozens of AI models including
+                    GPT-4o, Claude, Llama, and Mistral.
+                </p>
+
+                <h4 class="mt-5">Open source</h4>
+                <p>
+                    The entire project is MIT-licensed. Fork it, extend it, run it on
+                    your own server — it's yours.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

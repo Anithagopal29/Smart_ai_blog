@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}{{ post.title }}{% endblock %}
+{% block meta_description %}{{ post.excerpt|default:post.content|truncatewords:30 }}{% endblock %}
+
+{% block content %}
+<article class="app-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <a href="{% url 'blog:post_list' %}" class="app-back-link">
+                    <i class="bi bi-arrow-left me-1"></i> Back to blogs
+                </a>
+
+                {% if post.category %}
+                <span class="app-badge app-badge--blue mt-3 d-inline-block">{{ post.get_category_display }}</span>
+                {% endif %}
+
+                <h1 class="post-view-title">{{ post.title }}</h1>
+
+                <div class="post-view-meta">
+                    <div class="post-view-author">
+                        <div class="app-user-avatar app-user-avatar--sm">
+                            {{ post.author.username|make_list|first|upper }}
+                        </div>
+                        <div>
+                            <span class="post-view-author-name">{{ post.author.username }}</span>
+                            <span class="post-view-author-date">{{ post.created_at|date:"F j, Y" }}</span>
+                        </div>
+                    </div>
+                    {% if post.is_ai_generated %}
+                    <span class="app-badge app-badge--purple">
+                        <i class="bi bi-robot me-1"></i> AI-Generated
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="post-view-content">
+                    {{ post.content|safe }}
+                </div>
+
+                {% if post.get_keywords_list %}
+                <div class="post-view-tags">
+                    {% for kw in post.get_keywords_list %}
+                    <span class="gen-tag-pill">{{ kw }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if request.user == post.author %}
+                <div class="d-flex gap-2 mt-4 pt-3 border-top">
+                    <form method="post" action="{% url 'blog:post_delete' post.slug %}"
+                          onsubmit="return confirm('Delete this post?');">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash me-1"></i> Delete
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</article>
+{% endblock %}

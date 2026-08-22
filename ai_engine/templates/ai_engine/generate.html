@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Generate Blog Post{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ── Generate page: header & animation refinements ── */
+    .gen-page-header {
+        padding-top: 1rem;
+        padding-bottom: 2.5rem;
+    }
+    .gen-hero-title {
+        font-size: clamp(2.5rem, 5vw, 3.25rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        animation: genFadeUp 0.6s ease-out both;
+    }
+    .gen-hero-desc {
+        font-size: 1.125rem;
+        line-height: 1.75;
+        max-width: 680px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 0;
+        animation: genFadeUp 0.6s ease-out 0.15s both;
+    }
+    .gen-card {
+        animation: genFadeUp 0.5s ease-out 0.3s both;
+    }
+    @keyframes genFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="app-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <!-- <div class="app-page-header text-center gen-page-header">
+                    <h1 class="app-page-title gen-hero-title">AI Blog Generator</h1>
+                    <p class="app-page-desc gen-hero-desc">
+                        Create high-quality, SEO-friendly blog posts using AI.<br>
+                        Just enter your topic, choose your settings, and generate your article in seconds.
+                    </p>
+                </div> -->
+
+                <!-- Generator form -->
+                <div class="app-card gen-card">
+                    <form method="post" id="generateForm">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="prompt" class="form-label gen-label">
+                                <svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg> What do you want to write about?
+                            </label>
+                            <textarea class="form-control gen-textarea" id="prompt" name="prompt" rows="5"
+                                      placeholder="e.g. Write a comprehensive beginner's guide to Docker containers, covering what they are, why developers use them, and how to get started with basic commands..."
+                                      required>{{ prompt|default:"" }}</textarea>
+                            <div class="gen-char-count"><span id="charCount">0</span> / 2000</div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="model" class="form-label gen-label">
+                                    <svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg> AI Model
+                                </label>
+                                <select class="form-select" id="model" name="model">
+                                    <option value="openai/gpt-4o-mini" selected>GPT-4o Mini (Fast)</option>
+                                    <option value="openai/gpt-4o">GPT-4o (Best)</option>
+                                    <option value="anthropic/claude-3.5-sonnet">Claude 3.5 Sonnet</option>
+                                    <option value="meta-llama/llama-3-70b-instruct">Llama 3 70B</option>
+                                    <option value="mistralai/mistral-large-latest">Mistral Large</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="category" class="form-label gen-label">
+                                    <svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg> Category
+                                </label>
+                                <select class="form-select" id="category" name="category">
+                                    <option value="">Auto-detect</option>
+                                    {% for val, label in categories %}
+                                    <option value="{{ val }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="gen-tips">
+                            <h6 class="gen-tips-title"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> Tips for great prompts</h6>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <div class="gen-tip"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><path d="M20 6 9 17l-5-5"/></svg> Be specific about your topic</div>
+                                    <div class="gen-tip"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><path d="M20 6 9 17l-5-5"/></svg> Mention your target audience</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="gen-tip"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><path d="M20 6 9 17l-5-5"/></svg> Specify the tone (formal, casual)</div>
+                                    <div class="gen-tip"><svg class="me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><path d="M20 6 9 17l-5-5"/></svg> Request specific sections if needed</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn app-btn-primary w-100 app-btn-lg mt-4" id="generateBtn">
+                            <svg class="me-2" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg> Generate Blog Post
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Loading overlay (hidden by default) -->
+                <div class="gen-loading" id="genLoading" style="display:none;">
+                    <div class="gen-loading-card">
+                        <div class="gen-spinner">
+                            <div class="gen-spinner-ring"></div>
+                            <svg class="gen-spinner-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                        </div>
+                        <h4 class="gen-loading-title">Generating your blog post...</h4>
+                        <p class="gen-loading-desc">Our AI is writing a professional article based on your prompt. This usually takes 15–30 seconds.</p>
+                        <div class="gen-loading-steps">
+                            <div class="gen-loading-step active" id="step1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg> Analyzing prompt
+                            </div>
+                            <div class="gen-loading-step" id="step2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><circle cx="12" cy="12" r="10"/></svg> Generating content
+                            </div>
+                            <div class="gen-loading-step" id="step3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -0.125em;"><circle cx="12" cy="12" r="10"/></svg> Formatting article
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const textarea = document.getElementById('prompt');
+const counter = document.getElementById('charCount');
+textarea.addEventListener('input', () => { counter.textContent = textarea.value.length; });
+
+document.getElementById('generateForm').addEventListener('submit', function() {
+    document.getElementById('genLoading').style.display = 'flex';
+    document.getElementById('generateBtn').disabled = true;
+
+    setTimeout(() => {
+        document.getElementById('step1').innerHTML = '<i class="bi bi-check-circle-fill"></i> Analyzing prompt';
+        document.getElementById('step2').classList.add('active');
+        document.getElementById('step2').innerHTML = '<i class="bi bi-check-circle-fill"></i> Generating content';
+    }, 3000);
+    setTimeout(() => {
+        document.getElementById('step3').classList.add('active');
+        document.getElementById('step3').innerHTML = '<i class="bi bi-check-circle-fill"></i> Formatting article';
+    }, 8000);
+});
+</script>
+{% endblock %}

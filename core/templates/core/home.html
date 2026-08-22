@@ -1,0 +1,545 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart AI Blog Generator — Create professional, SEO-optimized blog posts in seconds using AI.">
+    <title>Smart AI Blog Generator — AI-Powered Content Creation</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter + Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     1. NAVBAR — sticky, glass-blur, scroll-aware
+     ═══════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg fixed-top lp-navbar" id="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+            <div class="lp-logo-mark">
+                <i class="bi bi-pen-fill"></i>
+            </div>
+            <span class="lp-brand">Smart AI Blog</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button"
+                data-bs-toggle="collapse" data-bs-target="#lpNav"
+                aria-controls="lpNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="lpNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#hero">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#how-it-works">How it Works</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#faq">FAQ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+                <a href="{% url 'accounts:login' %}" class="btn lp-btn-ghost">Log in</a>
+                <a href="{% url 'accounts:register' %}" class="btn lp-btn-primary">Sign up free</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     2. HERO
+     ═══════════════════════════════════════════════ -->
+<section class="lp-hero" id="hero">
+    <!-- Decorative background shapes -->
+    <div class="lp-hero-shape lp-hero-shape--1"></div>
+    <div class="lp-hero-shape lp-hero-shape--2"></div>
+    <div class="lp-hero-shape lp-hero-shape--3"></div>
+
+    <div class="container position-relative">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <div class="lp-hero-badge">
+                    <i class="bi bi-stars me-1"></i> AI-Powered Blog Writing Platform
+                </div>
+
+                <h1 class="lp-hero-title">
+                    Create Professional<br>
+                    Blog Posts with
+                    <span class="lp-gradient-text">AI in Seconds</span>
+                </h1>
+
+                <p class="lp-hero-desc">
+                    Stop staring at a blank page. Describe your topic, choose an AI model,
+                    and get a polished, SEO-optimized blog post ready to edit and publish — all in under a minute.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'accounts:register' %}" class="btn lp-btn-primary btn-lg lp-btn-hero">
+                        Start Writing Free <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a href="#how-it-works" class="btn lp-btn-outline btn-lg lp-btn-hero">
+                        <i class="bi bi-play-circle me-2"></i> See How it Works
+                    </a>
+                </div>
+
+                <div class="lp-hero-trust mt-5">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="lp-hero-avatars">
+                            <span class="lp-avatar" style="background:#3B82F6;">A</span>
+                            <span class="lp-avatar" style="background:#8B5CF6;">S</span>
+                            <span class="lp-avatar" style="background:#EC4899;">M</span>
+                            <span class="lp-avatar" style="background:#F59E0B;">K</span>
+                        </div>
+                        <div>
+                            <div class="lp-hero-stars">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <span class="lp-hero-trust-text">Loved by 2,000+ content creators</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 offset-lg-1">
+                <div class="lp-hero-visual">
+                    <div class="lp-hero-card">
+                        <div class="lp-hero-card-header">
+                            <span class="lp-dot lp-dot--red"></span>
+                            <span class="lp-dot lp-dot--yellow"></span>
+                            <span class="lp-dot lp-dot--green"></span>
+                            <span class="lp-hero-card-title">AI Blog Generator</span>
+                        </div>
+                        <div class="lp-hero-card-body">
+                            <div class="lp-hero-prompt">
+                                <div class="lp-hero-prompt-label">Your prompt</div>
+                                <div class="lp-hero-prompt-text">Write a guide about building REST APIs with Django...</div>
+                            </div>
+                            <div class="lp-hero-output">
+                                <div class="lp-hero-output-label"><i class="bi bi-robot me-1"></i> AI Output</div>
+                                <div class="lp-typing-line lp-typing-line--1"></div>
+                                <div class="lp-typing-line lp-typing-line--2"></div>
+                                <div class="lp-typing-line lp-typing-line--3"></div>
+                                <div class="lp-typing-line lp-typing-line--4"></div>
+                            </div>
+                            <div class="d-flex gap-2 mt-3">
+                                <span class="lp-hero-tag">#django</span>
+                                <span class="lp-hero-tag">#rest-api</span>
+                                <span class="lp-hero-tag">#python</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lp-hero-float lp-hero-float--1">
+                        <i class="bi bi-check-circle-fill text-success me-1"></i> SEO Optimized
+                    </div>
+                    <div class="lp-hero-float lp-hero-float--2">
+                        <i class="bi bi-lightning-charge-fill text-warning me-1"></i> 30s Generation
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     3. FEATURES — 6 cards, 3x2 grid
+     ═══════════════════════════════════════════════ -->
+<section class="lp-features" id="features">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="lp-section-badge">Features</div>
+            <h2 class="lp-section-title">Everything You Need to<br>Create Amazing Content</h2>
+            <p class="lp-section-desc">
+                Powerful AI tools, intuitive editing, and smart optimization — all in one platform.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lp-feature-card">
+                    <div class="lp-feature-icon lp-feature-icon--blue">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <h5 class="lp-feature-title">AI Blog Generator</h5>
+                    <p class="lp-feature-desc">
+                        Describe your topic in a few words and let our AI create a
+                        complete, well-structured blog post instantly.
+                    </p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lp-feature-card">
+                    <div class="lp-feature-icon lp-feature-icon--green">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h5 class="lp-feature-title">SEO Optimized</h5>
+                    <p class="lp-feature-desc">
+                        Every generated post is structured for search engines — with
+                        proper headings, meta descriptions, and keyword-rich content.
+                    </p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lp-feature-card">
+                    <div class="lp-feature-icon lp-feature-icon--purple">
+                        <i class="bi bi-bookmark-check"></i>
+                    </div>
+                    <h5 class="lp-feature-title">Save Blogs</h5>
+                    <p class="lp-feature-desc">
+                        Save drafts or publish immediately. Your posts are stored securely
+                        and accessible from your dashboard anytime.
+                    </p>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lp-feature-card">
+                    <div class="lp-feature-icon lp-feature-icon--orange">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <h5 class="lp-feature-title">Edit Blogs</h5>
+                    <p class="lp-feature-desc">
+                        Fine-tune every post with a full-featured editor. Change the title,
+                        rewrite paragraphs, or ask AI to refine specific sections.
+                    </p>
+                </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lp-feature-card">
+                    <div class="lp-feature-icon lp-feature-icon--pink">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <h5 class="lp-feature-title">User Profile</h5>
+                    <p class="lp-feature-desc">
+                        Manage your author profile with a bio, avatar, and website link.
+                        Build your personal brand alongside your content.
+                    </p>
+                </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="lp-feature-card">
+                    <div class="lp-feature-icon lp-feature-icon--cyan">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+                    <h5 class="lp-feature-title">Fast AI Generation</h5>
+                    <p class="lp-feature-desc">
+                        Powered by OpenRouter with access to GPT-4o, Claude, Llama &amp; more.
+                        Get results in under 30 seconds.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     4. HOW IT WORKS — horizontal stepper
+     ═══════════════════════════════════════════════ -->
+<section class="lp-steps" id="how-it-works">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="lp-section-badge">How it Works</div>
+            <h2 class="lp-section-title">From Zero to Published<br>in Four Simple Steps</h2>
+            <p class="lp-section-desc">
+                No complicated setup. No learning curve. Just write and publish.
+            </p>
+        </div>
+
+        <div class="lp-timeline">
+            <div class="lp-timeline-track"></div>
+            <div class="row g-4">
+                <!-- Step 1 -->
+                <div class="col-6 col-lg-3">
+                    <div class="lp-step">
+                        <div class="lp-step-number">1</div>
+                        <div class="lp-step-icon">
+                            <i class="bi bi-person-plus-fill"></i>
+                        </div>
+                        <h6 class="lp-step-title">Create Account</h6>
+                        <p class="lp-step-desc">Sign up for free in seconds with just your email.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="col-6 col-lg-3">
+                    <div class="lp-step">
+                        <div class="lp-step-number">2</div>
+                        <div class="lp-step-icon">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                        </div>
+                        <h6 class="lp-step-title">Login</h6>
+                        <p class="lp-step-desc">Access your personal dashboard and AI tools.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="col-6 col-lg-3">
+                    <div class="lp-step">
+                        <div class="lp-step-number">3</div>
+                        <div class="lp-step-icon">
+                            <i class="bi bi-magic"></i>
+                        </div>
+                        <h6 class="lp-step-title">Generate Blog</h6>
+                        <p class="lp-step-desc">Enter a prompt and let AI write your post.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="col-6 col-lg-3">
+                    <div class="lp-step">
+                        <div class="lp-step-number">4</div>
+                        <div class="lp-step-icon">
+                            <i class="bi bi-cloud-arrow-up-fill"></i>
+                        </div>
+                        <h6 class="lp-step-title">Save &amp; Publish</h6>
+                        <p class="lp-step-desc">Edit if needed, then publish with one click.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     5. FAQ — Bootstrap Accordion
+     ═══════════════════════════════════════════════ -->
+<section class="lp-faq" id="faq">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-5">
+                    <div class="lp-section-badge">FAQ</div>
+                    <h2 class="lp-section-title">Frequently Asked Questions</h2>
+                    <p class="lp-section-desc">
+                        Got questions? We have answers. If you need more help, reach out anytime.
+                    </p>
+                </div>
+
+                <div class="accordion lp-accordion" id="faqAccordion">
+                    <!-- Q1 -->
+                    <div class="accordion-item lp-accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button lp-accordion-btn" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq1"
+                                    aria-expanded="true" aria-controls="faq1">
+                                Do I need an account to use the AI blog generator?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body lp-accordion-body">
+                                Yes, a free account is required so we can save your generated posts and
+                                keep your content secure. Registration takes just a few seconds.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="accordion-item lp-accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button lp-accordion-btn collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq2"
+                                    aria-expanded="false" aria-controls="faq2">
+                                Can I edit the AI-generated blogs?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body lp-accordion-body">
+                                Absolutely. Every generated post opens in a full editor where you can
+                                change the title, rewrite paragraphs, add images, and adjust tags before
+                                publishing.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="accordion-item lp-accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button lp-accordion-btn collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq3"
+                                    aria-expanded="false" aria-controls="faq3">
+                                Are my blogs saved automatically?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body lp-accordion-body">
+                                Yes. Every post — whether AI-generated or manually written — is saved as
+                                a draft in your dashboard. You can publish or delete it at any time.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="accordion-item lp-accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button lp-accordion-btn collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq4"
+                                    aria-expanded="false" aria-controls="faq4">
+                                Is the AI generation free?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body lp-accordion-body">
+                                The platform itself is free. AI generation uses your own OpenRouter API
+                                key, which gives you full control over costs and model selection.
+                                Most models cost fractions of a cent per post.
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Q5 -->
+                    <div class="accordion-item lp-accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button lp-accordion-btn collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq5"
+                                    aria-expanded="false" aria-controls="faq5">
+                                Can I export my blogs?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body lp-accordion-body">
+                                Yes. Published posts are available at public URLs you can share anywhere.
+                                You can also copy the content and paste it into any other platform like
+                                WordPress, Medium, or your own website.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     6. CTA — gradient banner
+     ═══════════════════════════════════════════════ -->
+<section class="lp-cta" id="cta">
+    <div class="container">
+        <div class="lp-cta-card">
+            <div class="lp-cta-glow lp-cta-glow--1"></div>
+            <div class="lp-cta-glow lp-cta-glow--2"></div>
+            <div class="position-relative text-center" style="z-index:2;">
+                <h2 class="lp-cta-title">Ready to Generate AI Blogs?</h2>
+                <p class="lp-cta-desc">
+                    Create your account and generate professional blogs in seconds.
+                </p>
+                <a href="{% url 'accounts:register' %}" class="btn lp-btn-white btn-lg mt-3">
+                    Start Writing <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     7. FOOTER
+     ═══════════════════════════════════════════════ -->
+<footer class="lp-footer" id="contact">
+    <div class="container">
+        <div class="row gy-4">
+            <!-- Brand -->
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <div class="lp-logo-mark lp-logo-mark--footer">
+                        <i class="bi bi-pen-fill"></i>
+                    </div>
+                    <span class="lp-brand lp-brand--footer">Smart AI Blog</span>
+                </div>
+                <p class="lp-footer-text">
+                    An AI-powered blog platform that helps content creators go from
+                    blank page to published post in minutes.
+                </p>
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#" class="lp-social-icon" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="lp-social-icon" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="#" class="lp-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="lp-social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-6 col-lg-2 offset-lg-2">
+                <h6 class="lp-footer-heading">Quick Links</h6>
+                <ul class="list-unstyled lp-footer-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- Account -->
+            <div class="col-6 col-lg-2">
+                <h6 class="lp-footer-heading">Account</h6>
+                <ul class="list-unstyled lp-footer-links">
+                    <li><a href="{% url 'accounts:login' %}">Log in</a></li>
+                    <li><a href="{% url 'accounts:register' %}">Sign up</a></li>
+                    <li><a href="{% url 'blog:post_list' %}">Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="col-lg-2">
+                <h6 class="lp-footer-heading">Contact</h6>
+                <ul class="list-unstyled lp-footer-links">
+                    <li>
+                        <a href="mailto:hello@smartaiblog.com">
+                            <i class="bi bi-envelope me-1"></i> hello@smartaiblog.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="bi bi-geo-alt me-1"></i> San Francisco, CA
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="lp-footer-divider">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <p class="lp-footer-copy mb-0">
+                &copy; {% now "Y" %} Smart AI Blog Generator. All rights reserved.
+            </p>
+            <div class="d-flex gap-3">
+                <a href="#" class="lp-footer-legal">Privacy Policy</a>
+                <a href="#" class="lp-footer-legal">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

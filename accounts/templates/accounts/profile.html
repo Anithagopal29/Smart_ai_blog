@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<section class="app-page">
+    <div class="container">
+
+        <div class="app-page-header">
+            <h1 class="app-page-title">My Profile</h1>
+            <p class="app-page-desc">Manage your account information and preferences.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Profile card -->
+            <div class="col-lg-4">
+                <div class="app-card text-center">
+                    <div class="profile-avatar-lg">
+                        {{ user.username|make_list|first|upper }}
+                    </div>
+                    <h4 class="profile-name mt-3">{{ user.username }}</h4>
+                    <p class="profile-email">{{ user.email|default:"No email set" }}</p>
+                    <div class="profile-badge">
+                        <i class="bi bi-patch-check-fill me-1"></i> Member since {{ user.date_joined|date:"M Y" }}
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <span class="profile-stat-value">{{ total_posts|default:"0" }}</span>
+                            <span class="profile-stat-label">Posts</span>
+                        </div>
+                        <div class="profile-stat">
+                            <span class="profile-stat-value">{{ published_posts|default:"0" }}</span>
+                            <span class="profile-stat-label">Published</span>
+                        </div>
+                        <div class="profile-stat">
+                            <span class="profile-stat-value">{{ ai_posts|default:"0" }}</span>
+                            <span class="profile-stat-label">AI Generated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit form -->
+            <div class="col-lg-8">
+                <div class="app-card">
+                    <h5 class="app-card-title">
+                        <i class="bi bi-pencil-square me-2"></i> Edit Profile
+                    </h5>
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="first_name" class="form-label">First name</label>
+                                <input type="text" class="form-control" id="first_name" name="first_name"
+                                       value="{{ user.first_name }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="last_name" class="form-label">Last name</label>
+                                <input type="text" class="form-control" id="last_name" name="last_name"
+                                       value="{{ user.last_name }}">
+                            </div>
+                            <div class="col-12">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                       value="{{ user.email }}">
+                            </div>
+                            <div class="col-12">
+                                <label for="bio" class="form-label">Bio</label>
+                                <textarea class="form-control" id="bio" name="bio" rows="3"
+                                          placeholder="Tell readers a little about yourself...">{{ profile.bio|default:"" }}</textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="website" class="form-label">Website</label>
+                                <div class="input-group app-input-group">
+                                    <span class="input-group-text"><i class="bi bi-link-45deg"></i></span>
+                                    <input type="url" class="form-control" id="website" name="website"
+                                           value="{{ profile.website|default:"" }}" placeholder="https://yoursite.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <button type="button" class="btn app-btn-ghost">Cancel</button>
+                            <button type="submit" class="btn app-btn-primary">
+                                <i class="bi bi-check-lg me-1"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Danger zone -->
+                <div class="app-card app-card--danger mt-4">
+                    <h5 class="app-card-title text-danger">
+                        <i class="bi bi-exclamation-triangle me-2"></i> Danger Zone
+                    </h5>
+                    <p class="app-card-desc">Once you delete your account, there is no going back.</p>
+                    <button type="button" class="btn btn-outline-danger btn-sm">Delete account</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block title %}{% if current_category %}{{ current_category }} — {% endif %}My Blogs{% endblock %}
+
+{% block content %}
+<section class="app-page">
+    <div class="container">
+
+        <div class="app-page-header">
+            <div>
+                <h1 class="app-page-title">
+                    {% if current_category %}Filtered by "{{ current_category }}"{% else %}My Blogs{% endif %}
+                </h1>
+                <p class="app-page-desc">Browse, manage, and edit your blog posts.</p>
+            </div>
+            <a href="{% url 'ai_engine:generate' %}" class="btn app-btn-primary">
+                <i class="bi bi-plus-lg me-1"></i> New Post
+            </a>
+        </div>
+
+        <!-- Filters -->
+        <div class="app-card mb-4">
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="app-filter-label">Filter:</span>
+                <a href="{% url 'blog:post_list' %}" class="app-filter-btn {% if not current_category %}active{% endif %}">All</a>
+                {% for val, label in categories %}
+                <a href="{% url 'blog:post_list' %}?category={{ val }}"
+                   class="app-filter-btn {% if current_category == val %}active{% endif %}">
+                    {{ label }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if posts %}
+        <div class="row g-4">
+            {% for post in posts %}
+            <div class="col-md-6 col-lg-4">
+                <div class="blog-card">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="blog-card-img">
+                    {% else %}
+                    <div class="blog-card-placeholder">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    {% endif %}
+
+                    <div class="blog-card-body">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            {% if post.category %}
+                            <span class="app-badge app-badge--blue">{{ post.get_category_display }}</span>
+                            {% endif %}
+                            {% if post.is_ai_generated %}
+                            <span class="app-badge app-badge--purple"><i class="bi bi-robot me-1"></i>AI</span>
+                            {% endif %}
+                            {% if post.status == 'draft' %}
+                            <span class="app-badge app-badge--yellow">Draft</span>
+                            {% endif %}
+                        </div>
+
+                        <h5 class="blog-card-title">
+                            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+                        </h5>
+
+                        <p class="blog-card-excerpt">
+                            {{ post.excerpt|default:post.content|truncatewords:20 }}
+                        </p>
+
+                        <div class="blog-card-footer">
+                            <span class="blog-card-date">
+                                <i class="bi bi-calendar3 me-1"></i> {{ post.created_at|date:"M d, Y" }}
+                            </span>
+                            <div class="d-flex gap-1">
+                                <a href="{{ post.get_absolute_url }}" class="btn btn-sm app-btn-icon" title="View">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        {% include "partials/_empty_state.html" with icon="bi-journal-text" title="No blog posts yet" description="Start by generating your first AI-powered blog post. It only takes a few seconds!" button_text="Generate Your First Post" button_url="ai_engine:generate" %}
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

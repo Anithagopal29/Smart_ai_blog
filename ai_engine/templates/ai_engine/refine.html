@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Generated Blog{% endblock %}
+
+{% block content %}
+<section class="app-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                <!-- Success header -->
+                <div class="gen-result-header">
+                    <div class="gen-result-check">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+                    <h2 class="gen-result-title">Blog Post Generated!</h2>
+                    <p class="gen-result-desc">Review the content below, make any edits, then save or publish.</p>
+                    <div class="gen-result-meta">
+                        <span class="gen-result-tag"><i class="bi bi-cpu me-1"></i> {{ model_used|default:"GPT-4o Mini" }}</span>
+                        <span class="gen-result-tag"><i class="bi bi-speedometer me-1"></i> {{ tokens_used|default:"850" }} tokens</span>
+                        <span class="gen-result-tag"><i class="bi bi-clock me-1"></i> {{ gen_time|default:"12s" }}</span>
+                    </div>
+                </div>
+
+                <!-- Generated content card -->
+                <div class="app-card gen-preview">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label class="form-label gen-label">Title</label>
+                            <input type="text" class="form-control gen-title-input" name="title"
+                                   value="{{ generated_title|default:"Building REST APIs with Django: A Complete Beginner's Guide" }}">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label gen-label">Excerpt</label>
+                            <textarea class="form-control" name="excerpt" rows="2">{{ generated_excerpt|default:"Learn how to build professional REST APIs using Django and Django REST Framework. This step-by-step guide covers everything from setup to deployment." }}</textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label gen-label">Content</label>
+                            <textarea class="form-control gen-content-input" name="content" rows="16">{{ generated_content|default:"Django is one of the most popular Python web frameworks, and when combined with Django REST Framework (DRF), it becomes a powerful tool for building robust APIs.\n\nIn this guide, we'll walk through everything you need to know to build your first REST API with Django.\n\n## What is a REST API?\n\nREST (Representational State Transfer) is an architectural style for designing networked applications. A REST API allows different software applications to communicate over HTTP using standard methods like GET, POST, PUT, and DELETE.\n\n## Setting Up Your Django Project\n\nFirst, create a virtual environment and install Django along with DRF:\n\npip install django djangorestframework\ndjango-admin startproject myapi\ncd myapi\npython manage.py startapp blog\n\n## Creating Your First Model\n\nDefine a simple model in your blog app that will serve as the data structure for your API endpoints.\n\n## Building the Serializer\n\nSerializers in DRF convert complex data types like Django querysets into Python native datatypes that can then be easily rendered into JSON.\n\n## Conclusion\n\nBuilding REST APIs with Django is straightforward once you understand the core concepts. Start with simple endpoints and gradually add authentication, pagination, and filtering as your API grows." }}</textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label gen-label">Keywords</label>
+                            <input type="text" class="form-control" name="keywords"
+                                   value="{{ generated_keywords|default:'' }}"
+                                   placeholder="e.g. django, python, rest-api">
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <a href="{% url 'ai_engine:generate' %}" class="btn app-btn-ghost">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i> Regenerate
+                            </a>
+                            <div class="d-flex gap-2">
+                                <button type="submit" name="status" value="draft" class="btn app-btn-ghost">
+                                    <i class="bi bi-archive me-1"></i> Save as Draft
+                                </button>
+                                <button type="submit" name="status" value="published" class="btn app-btn-primary">
+                                    <i class="bi bi-send me-1"></i> Publish Now
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
